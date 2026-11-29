@@ -35,6 +35,13 @@ async function getAllProducts() {
         products.push({ id: doc.id, ...doc.data() });
     });
     console.log(products)
+ 
+
+    productId.innerHTML=" "
+       if(products.length==0){
+        productId.innerHTML="<h1 class='text-center'>No item</h1>"
+
+    }
    
     for (var value of products) {
         productId.innerHTML += `
@@ -46,16 +53,41 @@ async function getAllProducts() {
             <p class="card-text">${value["productDescription"]}</p>
             <p class="card-text">$${value["productPrice"]}</p>
 
-            <a href="#" class="btn btn-primary">Go somewhere</a>
+            <a href="#" class="btn btn-primary" onclick="AddToCard('${value.id}')">Add to card</a>
         </div>
         </div>
         </div>
         `
-    }
-     
+    } 
 }
 
 getAllProducts()
+
+async function AddToCard(id){
+    console.log(id)
+    var previousData =  JSON.parse(localStorage.getItem("products")) || [] //get all item from local storage
+    const productRef = doc(db, "Products", id);
+    const productSnap = await getDoc(productRef);
+    console.log(productSnap.data())
+    console.log(previousData)
+
+    let check =  previousData.some((data) => data.id == id);
+    console.log(check)
+    if(check==true){
+        alert("item already add please increase quantity")
+        return
+    }
+    let data = {
+        ...productSnap.data(),
+        id
+    }
+
+    previousData.push(data) //variable store new item
+    localStorage.setItem("products",JSON.stringify(previousData)) //again store return in to local storage
+
+}
+
+window.AddToCard= AddToCard
 
 
 
