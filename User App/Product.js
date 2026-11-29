@@ -79,6 +79,7 @@ async function AddToCard(id){
     }
     let data = {
         ...productSnap.data(),
+        quantity : 1,
         id
     }
 
