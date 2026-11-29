@@ -52,9 +52,10 @@ async function getAlLCategory() {
 
 }
 
-function reDirectUrl(categoryName) {
-    console.log(categoryName)
-    window.location.href=`./Product.html?categoryName=${categoryName}`
+function reDirectUrl(categoryName,categoryKey) {
+    console.log(categoryKey)
+
+    window.location.href=`./Product.html?categoryName=${categoryName}&categoryKey=${categoryKey}`
 
 }
 window.reDirectUrl=reDirectUrl
