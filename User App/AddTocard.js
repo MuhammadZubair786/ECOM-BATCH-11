@@ -3,9 +3,27 @@
 let data = JSON.parse(localStorage.getItem("products")) || []
 let addToCard = document.getElementById("addToCard")
 let totalPrice = 0 ;
+let pay = document.getElementById("pay")
 
 function showAllItem() {
+    addToCard.innerHTML+=`
+     <tr>
+            <td>S.no</td>
+            <td>pic</td>
+            <td>Name</td>
+            <td>Cat</td>
+            <td>price</td>
+            <td>Quantity</td>
+        </tr>
+    `
+    totalPrice=0
+    if(data.length==0){
+      pay.style.display="none"  
+
+    }
+    // alert("jahsjfhj")
     for (var i in data) {
+
         if (data[i]["productPrice"].includes("$") == false) {
             data[i]["productPrice"] = "$" + data[i]["productPrice"]
         }
@@ -43,6 +61,13 @@ function showAllItem() {
 
 }
 
+function payAmount(){
+    const stripeLink = `https://buy.stripe.com/test_dRmfZhcfR6SvfqQeOuao800`
+    const cents = Math.round(totalPrice * 100);
+    window.location.href=`${stripeLink}?prefilled_amount=${cents}&prefilled_email=test@yopamil.com`
+    localStorage.setItem("TotalPrice",totalPrice)
+}
+
 
 const updateQuantity = (index) => {
     console.log(data[index])
@@ -65,8 +90,10 @@ const decQuantity = (index) => {
 
 }
 
+
 window.updateQuantity = updateQuantity
 window.decQuantity = decQuantity
+window.payAmount= payAmount
 showAllItem()
 
 
