@@ -85,7 +85,7 @@ async function AddToCard(id){
 
     previousData.push(data) //variable store new item
     localStorage.setItem("products",JSON.stringify(previousData)) //again store return in to local storage
-
+alert("yes item add in add to cart")
 }
 
 window.AddToCard= AddToCard

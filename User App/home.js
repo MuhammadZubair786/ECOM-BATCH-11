@@ -22,6 +22,7 @@ async function getCurrentUser() {
         console.log(data.data())
         if (data.exists()) {
             name.innerText = `Welcome ${data.data()["name"]}`
+        
             image.src = data.data()["imageUrl"]
         }
     })
