@@ -6,25 +6,40 @@ import { getFirestore, collection, where, getDocs, getDoc, query, doc } from "ht
 const app = initializeApp(firebaseConfig)
 const db = getFirestore(app)
 let orderdata = document.getElementById("orderdata")
+let body = document.getElementById("body")
+
+let orderList = []
 
 const getAllOrder = async () => {
-
-    const orderRef = collection(db, "Orders")
-    const data = await getDocs(orderRef)
-    console.log(data.docs)
+    orderList = []
     orderdata.innerHTML = `
      <tr>
                     <th>Order Id</th>
                     <th>Customer</th>
                     <th>Amount</th>
                     <th>Status</th>
+                    <th>View</th>
+
                 </tr>
     
     `
+
+    const orderRef = collection(db, "Orders")
+    const data = await getDocs(orderRef)
+    console.log(data.docs)
+    var i = 0;
     for (var value of data.docs) {
+
         console.log(value.data())
         const userDocRef = doc(db, "users", value.data()["userId"]);
         const userSnap = await getDoc(userDocRef);
+
+        orderList.push({
+            ...value.data(),
+            ...userSnap.data()
+
+        })
+
         orderdata.innerHTML += `
      <tr>
                     <th>${value.data()["orderId"]}</th>
@@ -40,11 +55,42 @@ const getAllOrder = async () => {
                     >
                     
                     ${value.data()["orderStatus"]}</th>
+                    <th>
+                    <button class='btn btn-warning' onclick=viewItem(${i})> View Item</button>
+                   </th>
+
                 </tr>
     
     `
+        i++;
 
     }
 }
+
+function viewItem(index) {
+    console.log(orderList[index])
+    const modalElement = document.getElementById('viewDetails');
+    const myModal = bootstrap.Modal.getOrCreateInstance(modalElement);
+    myModal.show();
+    body.innerHTML = ""
+    for (var value of orderList[index]["products"]) {
+        body.innerHTML += `
+    
+  <table>
+  <tr>
+  <td>${value["productName"]}</td>
+  <td>${value["quantity"]}</td>
+  <td>${value["productCategory"]}</td>
+  <td>${value["productPrice"]}</td>
+
+  </tr>
+    `
+    }
+
+}
+
+window.viewItem = viewItem
+
+
 
 getAllOrder()

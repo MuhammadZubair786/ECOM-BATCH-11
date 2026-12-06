@@ -9,14 +9,20 @@ const db = getFirestore(app)
 const placeOrder = async () => {
     let data = JSON.parse(localStorage.getItem("products")) || []
     console.log(data)
-    if (data.length  != 0) {
+    if (data.length != 0) {
         let totalBill = localStorage.getItem("TotalPrice")
-        data["totalPrice"] = totalBill
-        data["userId"] = localStorage.getItem("userId")
-        data["orderStatus"] = "pending"
+        let totalPrice = totalBill
+        let userId = localStorage.getItem("userId")
+        let orderStatus = "pending"
         console.log(data)
         const OrderRef = doc(collection(db, "Orders"));
-        await setDoc(OrderRef, { ...data , orderId: OrderRef.id})
+        await setDoc(OrderRef, {
+            products: [...data],
+            userId,
+            totalPrice,
+            orderStatus,
+            orderId: OrderRef.id
+        })
         alert("wow ypou done order")
         localStorage.removeItem("products")
         localStorage.removeItem("TotalPrice")
