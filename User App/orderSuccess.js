@@ -1,7 +1,7 @@
 import { firebaseConfig } from './firebase_config.js'
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
-import { getFirestore, setDoc, doc, getDoc, getDocs, collection, query, where, orderBy } from 'https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js';
+import { getFirestore, setDoc, doc, getDoc, getDocs, collection, query, where, orderBy,serverTimestamp } from 'https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js';
 
 const app = initializeApp(firebaseConfig)
 const db = getFirestore(app)
@@ -21,7 +21,8 @@ const placeOrder = async () => {
             userId,
             totalPrice,
             orderStatus,
-            orderId: OrderRef.id
+            orderId: OrderRef.id,
+             createdAt: serverTimestamp()
         })
         alert("wow ypou done order")
         localStorage.removeItem("products")

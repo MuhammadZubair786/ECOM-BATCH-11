@@ -55,35 +55,23 @@
             <h2>
                 Recent Orders
             </h2>
-            <table>
+            <table id="recentOrder">
                 <tr>
                     <th>Order Id</th>
-                    <th>Customer</th>
+                    <th>User Id</th>
                     <th>Amount</th>
                     <th>Status</th>
                 </tr>
-                <tr>
-                    <td>#101</td>
-                    <td>Ali</td>
-                    <td>$2000</td>
-                    <td class="pending">Pending</td>
-                </tr>
-                 <tr>
-                    <td>#102</td>
-                    <td>Omer</td>
-                    <td>$200</td>
-                    <td class="complete">Complete</td>
-                </tr>
-                 <tr>
-                    <td>#103</td>
-                    <td>Saqib</td>
-                    <td>$120</td>
-                    <td class="cancel">Cancel</td>
-                </tr>
+               
+                
             </table>
+            <button onclick="downloadExcel()">Download Excel</button>
             
         </div>
     </div>
+    <!-- <script src="https://sheetjs.com"></script> -->
+
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 
 
     <script type="module" src="app.js"></script>

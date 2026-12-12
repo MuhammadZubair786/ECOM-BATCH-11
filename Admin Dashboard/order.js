@@ -1,12 +1,15 @@
 
 import { firebaseConfig } from './config/firebase_config.js'
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";
-import { getFirestore, collection, where, getDocs, getDoc, query, doc } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
+import { getFirestore, collection, where, getDocs, getDoc, query, doc,updateDoc } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
 
 const app = initializeApp(firebaseConfig)
 const db = getFirestore(app)
 let orderdata = document.getElementById("orderdata")
 let body = document.getElementById("body")
+let orderCurrentStatus= ""
+let orderCurrentId= ""
+
 
 let orderList = []
 
@@ -49,12 +52,14 @@ const getAllOrder = async () => {
                     class=${value.data()["orderStatus"] == "pending" ? "pending" :
                 value.data()["orderStatus"] == "cancel" ? "cancel" :
                     value.data()["orderStatus"] == "complete" ? "complete" :
-                        ""}
+                        "pending"}
                     
                     
                     >
                     
-                    ${value.data()["orderStatus"]}</th>
+                    ${value.data()["orderStatus"]}
+                    <button onclick="ViewOrderStatus('${value.data()["orderId"]}', '${value.data()["orderStatus"]}')">Update Order</button>
+                    </th>
                     <th>
                     <button class='btn btn-warning' onclick=viewItem(${i})> View Item</button>
                    </th>
@@ -89,7 +94,38 @@ function viewItem(index) {
 
 }
 
+function ViewOrderStatus(orderId, status) {
+    console.log(orderId, status)
+       const modalElement = document.getElementById('upateOrder');
+    const myModal = bootstrap.Modal.getOrCreateInstance(modalElement);
+    myModal.show();
+    let orderStatus= document.getElementById("orderStatus")
+    orderStatus.value = status
+    orderCurrentStatus= status
+    orderCurrentId= orderId
+    
+
+}
+
+async function updateOrder() {
+      const docRef = doc(db, "Orders", orderCurrentId);
+        const querySnapshot = await getDoc(docRef);
+        console.log(querySnapshot.data())
+        await updateDoc(docRef, {
+            orderStatus: orderStatus.value
+        });
+        getAllOrder()
+           const modalElement = document.getElementById('upateOrder');
+    const myModal = bootstrap.Modal.getOrCreateInstance(modalElement);
+    myModal.hide();
+
+
+}
+
+window.ViewOrderStatus = ViewOrderStatus
+
 window.viewItem = viewItem
+window.updateOrder = updateOrder
 
 
 
